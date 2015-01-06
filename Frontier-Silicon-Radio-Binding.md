@@ -6,11 +6,13 @@ At the moment the following devices are tested and known to work:
 * Hama Internetradio "IR110"
 * Medion P85040 (MD 86988) Internet-Radio
 
-(if you test new devices, please add them to the above list)
+(_Note: if you test new devices, please add them to the above list_)
+
+**Caution**: For proper operation of the binding, please make sure that the network interface of the radio is not turned off, when the radio is in standby. This can be configured in the radios network setting menu. Otherwise the radio may not be switched on remotely.
 
 ## Binding configuration
 
-The binding need to be configured in the openhab.cfg as follows:
+The binding needs to be configured in the openhab.cfg as follows:
 
      ############################### Silicon Frontier Radio Binding ###################################
      #
@@ -28,7 +30,7 @@ The binding need to be configured in the openhab.cfg as follows:
      # Portnumber of the radio to control (optional, defaults to 80)
      #siliconfrontierradio:<device-ID>.port=<Portnumber>
      
-**refreshInterval** is the time between polling the radio status. If you expierience load problems, increase this time to. e.g. 10000 = 10s. Default is 1000 ms => poll once every second.
+**refreshInterval** is the time between polling the radio status. If you experience load problems due to the polling frequency, increase this time to. e.g. 10000 = 10s. Default is 1000 ms => poll once every second.
 
 **device-ID** is the identifier of the radio, e.g. "sleepingroom". You may add more then one radio (not yet tested!)
 
@@ -54,7 +56,7 @@ The syntax for the item configuration is as follows:
 
      { frontiersiliconradio="<device-ID>:<parameter>" }
 
-The **device-id** identifies the radio and must match one of the IDs from the bindings configuration section.
+The **device-id** identifies the radio and must match one of the IDs from the bindings configuration section (in openhab.cfg).
 
 The **parameter** identifies the parameter/property to bind the the item. The following parameters are currently supported:
 
