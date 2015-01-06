@@ -16,7 +16,7 @@ The binding need to be configured in the openhab.cfg as follows:
      #
      # Refresh/polling rate of the binding in ms
      # (optional, default is 1000 ms)
-     #frontiersiliconradio:refreshIntercal=<refresh interval in ms>
+     #frontiersiliconradio:refreshInterval=<refresh interval in ms>
 
      # First Radio
      # Hostname/IP of the first radio to control
@@ -52,16 +52,36 @@ Example for a binding configuration:
 
 The syntax for the item configuration is as follows:
 
- { frontiersiliconradio="<device-ID>:<parameter>" }
+     { frontiersiliconradio="<device-ID>:<parameter>" }
 
-The **device-id** identifies the radio and must match one of the ID from the binding configuration section.
+The **device-id** identifies the radio and must match one of the IDs from the bindings configuration section.
 
 The **parameter** identifies the parameter/property to bind the the item. The following parameters are currently supported:
 
-POWER
-MODE
-MUTE
-VOLUME
-PLAYINFONAME
-PLAYINFOTEXT
-PRESET
+* POWER, read-write: turns on/off the radio
+* PRESET, write-only: tune to a radio station from the radios preset list
+* MODE, read-write:  switch the radios operating mode. Currently supported modes are: 0="Internet Radio", 1=Spotify, 2=Player, 3="AUX IN"
+* MUTE, read-write: mute/unmute the volume
+* VOLUME, read-write: adjust the radios volume from 0 - 100 percent
+* PLAYINFONAME, read-only: a string containing the currently active radio station name
+* PLAYINFOTEXT, read-only: a string containing the radio info text, e.g. the name of the song currently playing
+
+
+Example of a items definition:
+
+     Switch HamaRadio               "Radio Power" (gRadio) { frontiersiliconradio="radio:POWER" }
+     Number HamaMode                "Radio Mode [%d]" (gRadio) { frontiersiliconradio="radio:MODE" }
+     Switch HamaRadioMute           "Radio Mute" (gRadio) { frontiersiliconradio="radio:MUTE" } 
+     Dimmer HamaRadioVolDimmer      "Radio Volume [%d %%]" (gRadio) { frontiersiliconradio="radio:VOLUME" } 
+     String HamaPlayInfoName        "Play Info Name [%s]" (gRadio) { frontiersiliconradio="radio:PLAYINFONAME" }
+     String HamaPlayInfoText        "Play Info Text [%s]" (gRadio) { frontiersiliconradio="radio:PLAYINFOTEXT" }
+     Number HamaPreset              "Preset" (gRadio) { frontiersiliconradio="radio:PRESET" }
+
+## Sitemap configuration
+
+The items may be added to sitemap as follows (**TODO**: not yet complete!)
+
+     Frame label="Radio Control" {
+         Selection item=HamaPreset mappings=[0=1Live, 1=WDR2, 2=SWR3]
+         Selection item=HamaMode mappings=[0="Internet Radio", 1=Spotify, 2=Player, 3="AUX IN"]
+     }
