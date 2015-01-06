@@ -24,6 +24,7 @@ Installation
   * [Exec Binding](Exec-Binding)
   * [Fritz!Box Binding](Fritz-Box-Binding)
   * [Fritz AHA Binding](Fritz-AHA-Binding)
+  * [Frontier Silicon Internetradio Binding](Frontier-Silicon-Radio-Binding)
   * [Homematic Binding](Homematic-Binding)
   * [HTTP Binding](Http-Binding)
   * [IHC / ELKO Binding](IHC-Binding)
